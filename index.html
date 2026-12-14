@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>摘星 · 王者上分助手</title>
+<style>
+:root{color-scheme:dark;--bg:#0a101d;--card:#121d2e;--line:#26354a;--gold:#f8d295;--soft:#a1b1c9;--green:#64ddc1;--ink:#f3f6fd}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 79% 540px at 52% 0,#1e3451,transparent),var(--bg);color:var(--ink);font:15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden;font-variant-numeric:tabular-nums}
+button,a,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer;text-decoration:none;background:none;border:0;padding:0;transition:.16s;background-position:center}
+button:hover,a:hover{color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{background:#0b1220e8;border-bottom:1px solid var(--line)}
+.content{overflow-y:auto;overscroll-behavior-y:contain}
+.wrap{max-width:1136px;width:92%;margin:auto}
+.row,nav,.btn,.role,.brand,.tools,.avatar,.tabs,.name,.title,.sub{display:flex;align-items:center;gap:10px}
+nav{height:74px;gap:34px}
+.brand{font:900 25px "Songti SC",serif;letter-spacing:3px;color:var(--gold);margin-right:20px}
+nav button{height:100%;color:var(--soft);position:relative;font-weight:550}
+nav .on{color:var(--gold)}
+nav .on:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:var(--gold);box-shadow:0 -4px 17px #ffe4ad55}
+svg{width:20px;height:20px;vertical-align:middle;flex:none}
+.brand svg{width:43px;height:43px}
+.sub{font-size:13px;color:var(--soft);margin-left:auto;gap:18px}
+.sub button{height:auto}
+.sub svg,.tiny svg{width:16px;height:16px}
+.role{gap:6px;margin:24px 0 17px}
+.role button{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 23px;color:#beccde;border:1px solid transparent;border-radius:9px;font-size:16px}
+.role .on,.role button:hover{border-color:#92785680;color:var(--gold);background:#f7b96013}
+.role svg{width:24px;height:24px}
+.push{margin-left:auto}
+.banner{overflow:hidden;position:relative;border-radius:18px;isolation:isolate;border:1px solid #48536a;background:linear-gradient(120deg,#172b46,#2a3b55)}
+.art{position:absolute;z-index:-2;right:0;top:0;width:80%;height:100%;object-fit:cover;object-position:55% 35%}
+.banner:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101f34 0%,#101f34fa 21%,#101f34dd 35%,#101f3460 56%,transparent 74%),linear-gradient(0deg,#080f20c2,transparent 44%)}
+.copy{padding:30px 36px 32px;width:54%}
+.gold,.tiny{color:var(--gold)}
+.tiny{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:550}
+h1,h2,h3,p{margin:0}
+h1{font:900 48px/1.23 "Songti SC","STSong",serif;letter-spacing:2px;margin:7px 0 11px}
+h2{font-size:21px;letter-spacing:.5px}
+h3{font-size:17px}
+.copy p{max-width:420px;line-height:1.8;color:#e2ebf8;min-height:54px;text-shadow:0 1px 4px #101f34}
+.btn{display:inline-flex;justify-content:center;border-radius:8px;min-height:40px;padding:9px 18px;background:linear-gradient(113deg,#ffe4ac,#e9bb78);color:#382410;font-weight:600;font-size:14px;gap:6px}
+.btn:hover{filter:brightness(1.1);color:#201609}
+.dim{background:#172539df;color:#e3ecfa;border:1px solid #435472}
+.dim:hover{color:var(--gold);border-color:var(--gold)}
+.copy .row{margin-top:20px}
+.picks{position:absolute;right:25px;bottom:24px;display:flex;gap:10px;align-items:center}
+.picks button{display:flex;border:2px solid #ffffff80;border-radius:50%;box-shadow:0 2px 8px #0009}
+.picks .on{border-color:var(--gold);outline:1px solid var(--gold);outline-offset:3px}
+.avatar{position:relative;justify-content:center;background:#293a52;color:#d5dfef;overflow:hidden;border-radius:10px;width:42px;height:42px;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.picks .avatar{border-radius:50%}
+.title{margin:28px 0 16px;flex-wrap:wrap;gap:14px}
+.tools{gap:14px;margin-left:auto}
+.muted,small,footer{font-size:13px;color:var(--soft)}
+.tabs{gap:2px;border-radius:9px;border:1px solid var(--line);padding:3px;background:#0c1524}
+.tabs button{padding:6px 14px;font-size:14px;border-radius:6px;color:#b5c2d6}
+.tabs .on,.tabs button:hover{background:#273954;color:white}
+.panel{border-radius:14px;border:1px solid var(--line);background:#111b2b;overflow:hidden}
+table{width:100%;border-collapse:collapse;text-align:center;white-space:nowrap}
+th{background:#19263a;color:#aebdd2;font-weight:500;font-size:13px;height:48px}
+th:nth-child(2){text-align:left;width:21%}
+th:first-child{width:7%}
+th:last-child{width:8%}
+td{height:66px;border-top:1px solid #223046;font:550 16px/1.4 "Helvetica Neue",sans-serif}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#1b2b41}
+td:first-child{color:#8296b2;font:italic 600 17px Georgia}
+tr:nth-child(-n+3) td:first-child{color:var(--gold)}
+.name{font:600 15px "PingFang SC",sans-serif;gap:13px}
+.good{color:var(--green)}
+.high{color:#ffa991}
+.star{padding:8px;color:#8296b2}
+.star.gold{color:var(--gold)}
+.hint{padding:13px 19px;border-top:1px solid var(--line);font-size:13px;color:#aebdd1;line-height:1.7}
+input,select{padding:9px 13px;border:1px solid #304159;background:#101a2a;border-radius:8px;font-size:14px;max-width:100%;height:41px}
+input{width:150px}
+select{cursor:pointer}
+footer{padding:25px 0 38px;text-align:center}
+dialog{color:inherit;background:#142137;padding:25px;border:1px solid #415473;border-radius:18px;width:min(94%,490px);box-shadow:0 20px 80px #0008}
+dialog::backdrop{background:#030912b5;backdrop-filter:blur(5px)}
+dialog p,.note p{line-height:1.85;color:#c6d4ea;margin:12px 0}
+dialog .row{flex-wrap:wrap}
+dialog .panel{margin:18px 0}
+dialog td{height:46px;font-size:14px}
+dialog table th,dialog table th:nth-child(2){text-align:center;width:25%}
+dialog td:first-child,dialog tr:nth-child(-n+3) td:first-child{color:#afbdd1;font:13px sans-serif}
+dialog select{width:100%;margin:8px 0}
+dialog a{color:var(--gold)}
+.plan{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+.note{padding:22px}
+.entry{padding:14px 18px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}
+.entry:first-child{border:0}
+.empty{text-align:center;padding:35px 14px;color:var(--soft)}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:11px 20px;background:#ffe0a3;color:#271d10;border-radius:10px;font-size:14px;width:max-content;max-width:90%;box-shadow:0 6px 30px #0006}
+@media(max-width:850px){
+nav{gap:20px}.brand{margin:0}.role button{padding:10px 13px}.copy{width:63%;padding:23px}.plan{grid-template-columns:1fr}.tools{gap:7px}.tabs button{padding:6px 9px}
+}
+@media(max-width:700px){
+.wrap{width:94%}nav{gap:15px;height:60px;font-size:14px}.brand{font-size:20px;gap:4px;letter-spacing:0}.brand svg{width:32px;height:32px}.sub{gap:8px}.wide,#date{display:none}.source{font-size:12px}.sub{flex-shrink:0}
+.role{margin:14px 0;justify-content:space-between;gap:1px}.role button{flex-direction:column;font-size:13px;gap:4px;width:19%;padding:7px 0}
+.copy{width:100%;padding:20px 16px}.copy p{font-size:14px;max-width:74%;min-height:72px;line-height:1.65}
+.art{width:110%;right:-18%;object-position:54% 35%}.banner:before{background:linear-gradient(90deg,#101f34f7,transparent 95%),linear-gradient(0deg,#080f20fa,transparent 91%)}
+h1{font-size:35px}.copy .row{margin-top:12px}.picks{bottom:21px;right:15px;gap:8px}.picks .avatar{width:31px;height:31px}
+.btn{font-size:13px;padding:8px 12px;min-height:38px}
+h2{font-size:18px}.title{margin:21px 0 12px;gap:10px}.tools{width:100%;justify-content:space-between}.tabs{flex:1;justify-content:space-around}.tabs button{font-size:13px;padding:6px 4px;flex:1 0 auto;white-space:nowrap}input{width:24%;min-width:0;font-size:13px;padding:8px}
+th{font-size:11px;height:44px}td{font-size:13px;height:57px}td:first-child{font-size:14px}.avatar{width:31px;height:31px;border-radius:7px}.name{gap:6px;font-size:13px;text-align:left;white-space:normal}.star{padding:4px}.star svg{width:17px}.hint{padding:10px 12px;font-size:12px}th:nth-child(2){width:29%}.entry{gap:8px;padding:13px 10px}.entry small{font-size:11px}dialog{padding:18px}.note{padding:16px}.tiny{font-size:12px}
+}
+@media(max-width:370px){.brand svg{display:none}.source{font-size:11px}.tabs button{font-size:12px;padding:6px 2px}.copy .row{gap:6px}.copy .btn{font-size:12px;padding:7px 8px}.picks{right:10px;gap:6px}.picks .avatar{width:27px;height:27px}.name{font-size:12px}.name .avatar{width:26px;height:26px}nav{gap:11px}}
+@media(max-width:350px){.copy .btn svg{display:none}.tabs button{font-size:11px}.entry{flex-wrap:wrap}}
+.pool{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+.pool button{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:12px;text-align:left;background:#132237;font-weight:600}
+.pool small{display:block;font-weight:400;margin-top:2px}
+.pool .on,.pool button:hover{border-color:#c49a5f;background:linear-gradient(100deg,#413936,#212635);color:var(--gold)}
+.training h1{font-size:clamp(24px,2.35vw,35px);margin:13px 0;letter-spacing:0}
+.training .copy{width:58%}
+.training p{max-width:460px}
+.lesson{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;align-items:start}
+.step{display:grid;grid-template-columns:40px 1fr;gap:10px;line-height:1.75;color:#d2dff2;margin-top:15px}
+.step b{color:#9cc5ef}
+.goal{margin:16px 0 0;padding:14px 16px;background:#1c2b40;border-radius:10px}
+.goal p,.result p{margin:5px 0 10px;line-height:1.7}
+.choice{display:flex;width:100%;align-items:center;gap:11px;text-align:left;padding:13px;border-radius:9px;border:1px solid #3b506d;margin-top:10px;background:#1a2a42}
+.choice b{color:var(--gold)}
+.choice:enabled:hover{border-color:var(--gold)}
+.choice:disabled{cursor:default;color:var(--soft)}
+.choice.yes{color:var(--green);border-color:#358775;background:#153637}
+.choice.no{color:#ffb5a2;background:#39232c;border-color:#9d5351}
+.result{margin-top:15px;font-size:14px}
+.checks,.reviewList{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:14px}
+.checks input{width:16px;height:16px;margin:0;accent-color:var(--gold)}
+#goalForm .goal{margin:8px 0 16px}
+.reviewList{margin-top:15px;font-size:13px;color:#c2d3ed}
+.reviewList button{padding:8px 10px;background:#1d304a;border-radius:6px}
+.review{margin-bottom:18px}
+#case p.muted{color:var(--soft)}
+@media(max-width:940px){.pool button{padding:8px;gap:6px}.pool .avatar{width:34px;height:34px}.pool small{font-size:11px}.training .copy{width:66%}}
+@media(max-width:790px){.pool{grid-template-columns:repeat(3,1fr);gap:6px}.lesson{grid-template-columns:1fr;gap:12px}.sub #date{display:none}}
+@media(max-width:700px){.training .copy{width:100%}.training h1{font-size:22px;text-shadow:0 1px 8px #000}.training .copy p{max-width:82%;text-shadow:0 1px 5px #000}.training:before{background:linear-gradient(90deg,#101f34f7,transparent 99%),linear-gradient(0deg,#080f20ed,transparent 95%)}.pool button{font-size:14px}.step{font-size:14px;grid-template-columns:34px 1fr;gap:8px}.lesson{margin-top:12px}.review .row{flex-wrap:wrap}.pool small{font-size:11px}.title small{font-size:12px}nav{gap:10px;font-size:13px}.source{font-size:11px}.brand svg{display:none}.brand{font-size:17px}.entry{flex-wrap:wrap}}
+@media(max-width:380px){.pool .avatar{width:26px;height:26px}.pool button{padding:7px 4px;font-size:13px}.pool small{font-size:10px}.title small{display:none}nav{gap:8px}.brand{display:none}.training h1{font-size:20px}}
+.training .art{object-position:55% 18%}
+#rec .checks label{padding:5px 0}
+#rec .checks input:checked{outline-offset:1px}
+#rec select{display:block}
+#case .result p{font-size:14px}
+.review .goal{font-size:14px}
+.pool button{min-width:0;overflow-wrap:anywhere}
+.pool small{font-weight:400}
+dialog:has(.editor){width:min(96%,610px);max-height:95dvh;padding:18px}
+.editor{display:grid;gap:10px;margin-top:12px}
+.pickrow,.member,.editor #matches button{display:flex;align-items:center;gap:9px}
+.editor select{width:94px;flex:none;padding:5px 7px;margin:0}
+.pickrow input{min-width:0;flex:1}
+#matches,#draft{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#matches{height:min(22dvh,174px);display:grid;grid-template-columns:repeat(3,1fr);align-content:start;gap:6px}
+#matches button{background:#20344f;border:1px solid #3d506d;border-radius:8px;text-align:left;padding:7px;font-size:14px}
+#matches button:enabled:hover{border-color:var(--gold)}
+#matches button:disabled{background:#142237;color:var(--soft)}
+#matches small{display:block;font-size:11px}
+.editor .avatar{width:32px;height:32px;border-radius:7px}
+#draft{max-height:min(39dvh,320px)}
+.member{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.member select{margin-left:auto;height:34px}
+.member button{font-size:19px;min-width:32px;height:34px;color:var(--gold);background:#20344f;border-radius:6px}
+.member button:disabled{opacity:.35;cursor:default}
+.member button:last-child{color:#ffb8aa}
+.compare td:first-child{white-space:normal}
+@media(max-width:580px){
+ #matches{grid-template-columns:repeat(2,1fr)}
+ dialog:has(.editor){padding:12px}
+ .editor select{width:74px;font-size:13px;padding:3px}
+ .member{gap:4px;font-size:13px}
+ .member button{min-width:29px}
+ .editor .avatar{width:26px;height:26px}
+ .poolTitle{gap:8px}
+ .poolTitle .btn{padding:6px 10px}
+ .poolTitle small{display:none}
+}
+@media(max-width:370px){.member .avatar{display:none}.poolTitle h2{font-size:16px}.editor #matches button{gap:5px;padding:5px}}
+@media(max-height:530px){.editor{gap:6px}#matches{height:70px}#draft{max-height:88px}}
+</style>
+<header><nav class="wrap">
+<div class="brand"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 1l5 14 14 4-14 6-5 17-5-17-14-6 14-4zM24 12l-3 8 3 8 3-8z" fill-rule="evenodd"/><path d="M1 12l15 2-7 2zm46 0-15 2 7 2zM4 23l12 5 5 13-11-9 6 2zm40 0-12 5-5 13 11-9-6 2z"/></svg>摘星</div>
+<button id="coach" onclick="showCoach()">上分教练</button>
+<button id="board" onclick="showBoard()">英雄榜单</button>
+<button id="mine" onclick="showPlan()">复盘</button>
+<div class="sub"><button onclick="about()" id="date"></button><a class="gold source" href="https://m.91m.top/ranking" target="_blank" rel="noopener">苏苏的荣耀助手 ↗</a></div>
+</nav></header>
+<div class="content">
+<main class="wrap"></main>
+<footer class="wrap"><a href="https://m.91m.top/ranking" target="_blank" rel="noopener">数据来源 · 苏苏的荣耀助手 ↗</a>　<button onclick="about()">统计口径与更新</button></footer>
+</div>
+<dialog></dialog><div id="toast" role="status" hidden></div>
+<script id="snapshot" type="application/json">{"date":"2026-12-13","lanes":[[["509","盾山",[52.42,37.22,3.29],[52.31,55.15,4.3]],["577","少司缘",[47.58,26.08,11.2],[49.5,45.28,16.5]],["585","元流之子(辅助)",[49.72,3.46,2.5],[49.97,16.48,7.99]],["135","项羽",[51.13,32.71,18.99],[51.2,69.67,17.59]],["194","苏烈",[48.75,1.46,2.4],[51.95,3.2,6.7]],["171","张飞",[48.78,1.15,3.7],[48.8,1.93,10.8]],["176","杨玉环",[48.03,0.2,2.4],[49.61,0.2,5.09]],["149","刘邦",[48.73,0.57,2.4],[49.84,1.04,5.29]],["108","墨子",[52.09,62.16,11.69],[52.35,37.4,14.1]],["188","大禹",[52.46,1.52,3.4],[51.45,1.85,5.9]],["544","赵怀真",[46.81,0.34,2.19],[50.24,0.48,4.1]],["156","张良",[51.67,33.73,5.49],[51.27,31.43,5.2]],["175","钟馗",[48.66,32.46,9.3],[49.52,21.29,10.89]],["581","元流之子(坦克)",[48.35,1.14,3.4],null],["534","桑启",[52.38,1.0,6.89],[51.09,0.74,9.0]],["105","廉颇",[51.2,5.22,7.69],[49.55,4.47,11.59]],["168","牛魔",[52.56,0.37,3.7],[51.59,0.17,4.3]],["114","刘禅",[51.88,10.48,10.89],[50.05,2.19,7.19]],["505","瑶",[51.02,32.83,25.9],[48.75,20.74,9.6]],["118","孙膑",[49.63,0.59,3.9],[49.3,0.46,2.89]],["113","庄周",[51.77,51.02,5.4],[50.59,40.99,3.59]],["187","东皇太一",[48.64,34.54,7.19],[49.02,17.58,5.49]],["184","蔡文姬",[51.64,25.45,13.09],[49.3,7.86,5.29]],["159","朵莉亚",[46.83,13.92,18.89],[47.06,7.32,9.7]],["501","明世隐",[49.05,1.21,4.1],null],["525","鲁班大师",null,[50.98,16.49,4.8]],["186","太乙真人",null,[50.41,0.71,2.4]],["189","鬼谷子",null,[50.22,2.37,2.6]]],[["126","夏侯惇",[54.03,40.79,20.7],[52.79,70.56,15.8]],["135","项羽",[50.88,33.68,18.99],[51.2,69.67,17.59]],["518","马超",[44.22,0.82,5.29],[48.73,2.47,10.3]],["140","关羽",[46.38,4.14,4.6],[50.84,10.48,6.59]],["125","元歌",[47.15,0.34,3.09],[50.37,1.3,6.8]],["180","哪吒",[51.89,7.58,7.59],[51.41,21.36,15.6]],["503","狂铁",[46.29,0.54,3.99],[46.95,0.35,8.1]],["128","曹操",[51.16,0.32,4.19],[51.27,0.19,7.59]],["537","司空震",[46.97,1.29,7.4],[49.34,3.72,14.9]],["166","亚瑟",[50.05,0.91,10.0],[50.0,0.28,7.1]],["154","花木兰",[46.57,0.08,2.7],[51.21,0.07,5.2]],["172","蚩奼",[48.21,0.4,3.29],[50.13,0.31,3.09]],["536","夏洛特",[46.36,0.17,3.5],[48.42,0.13,5.9]],["558","影",[51.52,0.76,5.49],[52.56,0.82,8.39]],["511","猪八戒",[48.44,3.55,7.9],[47.94,2.12,7.99]],["510","孙策",[48.71,0.57,7.8],[49.97,0.17,5.29]],["121","芈月",[50.88,14.47,5.99],[52.53,6.32,4.69]],["178","杨戬",[51.02,0.27,2.6],[48.87,0.23,3.7]],["117","钟无艳",[52.0,0.32,3.4],[51.51,0.07,2.5]],["120","白起",[52.67,0.92,4.89],[50.6,1.56,10.3]],["549","心魔六耳",[51.02,10.54,14.8],[48.84,4.03,5.7]],["123","吕布",[47.76,8.6,16.89],[46.9,5.49,15.19]],["144","程咬金",[49.79,1.65,5.29],[47.67,0.27,3.5]],["50701","李信·光信",[50.62,24.89,10.7],[50.63,11.6,7.69]],["50702","李信·暗信",[55.94,24.89,12.3],[50.59,11.6,5.49]],["527","蒙恬",null,[48.48,0.41,2.6]],["139","老夫子",null,[48.28,0.23,2.6]],["134","达摩",null,[50.49,0.03,3.5]],["564","姬小满",null,[50.63,0.05,2.19]],["514","亚连",null,[51.48,0.06,2.4]]],[["521","海月",[46.14,18.99,5.0],[50.01,49.34,6.7]],["191","大乔",[48.17,24.42,9.09],[49.45,33.93,12.09]],["179","女娲",[52.06,1.26,4.5],[51.24,4.58,11.9]],["312","沈梦溪",[46.86,0.34,2.7],[48.66,2.2,9.49]],["515","嫦娥",[46.9,0.62,3.2],[53.39,2.39,7.1]],["190","诸葛亮",[48.14,2.65,9.09],[52.5,1.19,10.89]],["106","小乔",[47.63,1.51,27.59],[48.08,0.34,20.39]],["176","杨玉环",[48.37,0.2,2.4],[49.43,0.2,5.2]],["157","不知火舞",[43.86,0.48,2.19],[47.83,0.37,3.59]],["523","西施",[50.08,18.14,10.49],[50.42,19.94,16.2]],["136","武则天",[53.47,0.24,2.7],[52.88,0.62,5.2]],["127","甄姬",[52.46,2.11,15.5],[49.81,2.09,14.3]],["563","海诺",[46.97,3.33,4.5],[49.75,1.93,6.1]],["141","貂蝉",[48.17,5.29,8.9],[51.23,2.05,8.79]],["138","王维",[51.41,0.93,2.8],[50.95,1.38,5.4]],["197","弈星",[50.77,0.89,2.7],[48.84,0.3,5.49]],["142","安琪拉",[49.86,10.04,34.9],[47.35,0.88,12.7]],["115","高渐离",[48.35,0.17,2.99],[49.27,0.06,4.1]],["156","张良",[51.7,32.83,5.9],[51.23,32.6,4.69]],["119","扁鹊",[52.75,0.66,6.7],[51.23,0.28,5.29]],["124","周瑜",[50.94,0.17,2.8],[51.51,0.03,2.3]],["182","干将莫邪",[52.0,2.19,6.4],[51.87,0.87,9.3]],["540","金蝉",[49.41,35.82,7.1],[48.1,38.37,5.99]],["110","嬴政",[53.03,0.15,3.7],[50.34,0.06,4.3]],["152","王昭君",[51.34,17.64,21.09],[48.82,4.45,9.0]],["504","米莱狄",[47.47,28.0,8.79],[45.46,3.15,2.6]],["148","姜子牙",[50.55,6.88,11.4],[47.51,1.48,6.19]],["109","妲己",[50.09,15.98,31.9],[47.92,6.28,11.29]],["513","上官婉儿",null,[51.44,0.46,3.09]],["582","元流之子(法师)",null,[53.14,0.13,2.6]]],[["519","敖隐",[48.21,15.0,6.19],[49.5,31.02,14.49]],["584","元流之子(射手)",[47.6,0.46,5.09],[48.21,1.85,12.7]],["548","戈娅",[48.93,1.03,3.09],[50.7,0.63,8.2]],["155","艾琳",[49.99,3.18,14.9],[50.26,2.73,20.0]],["507","李信",[53.75,24.31,23.89],[50.6,10.49,13.19]],["196","百里守约",[50.74,5.2,11.29],[51.31,4.23,16.2]],["199","公孙离",[41.62,0.74,4.5],[46.79,1.62,5.99]],["545","莱西奥",[53.46,0.28,5.79],[51.94,0.24,10.7]],["537","司空震",[47.33,1.35,7.99],[49.61,3.83,16.2]],["177","苍",[50.01,0.23,2.7],[50.13,0.1,4.1]],["192","黄忠",[53.5,0.63,7.1],[52.77,0.15,6.8]],["172","蚩奼",[48.08,0.4,3.29],[49.79,0.31,3.2]],["174","虞姬",[50.16,13.16,13.89],[49.47,7.93,10.59]],["169","后羿",[52.32,1.97,26.69],[51.03,0.27,11.5]],["133","狄仁杰",[51.57,1.08,9.2],[49.66,0.99,9.49]],["111","孙尚香",[46.27,1.87,14.39],[48.44,0.2,7.5]],["112","鲁班七号",[49.05,1.57,19.2],[48.87,0.15,5.79]],["173","李元芳",[51.46,3.15,13.09],[50.55,0.43,5.4]],["547","卢雅那",[51.38,0.86,4.89],[50.22,0.32,4.6]],["132","马可波罗",[49.12,5.62,18.29],[48.93,1.73,16.59]],["524","蒙犽",[51.91,0.3,2.5],[53.03,0.05,2.4]],["151","孙权",[52.05,4.14,15.29],[50.6,3.24,18.99]],["508","伽罗",[54.22,5.26,11.2],[51.59,0.52,4.89]]],[["531","镜",[41.44,0.7,3.29],[47.67,2.87,6.7]],["502","裴擒虎",[43.56,0.4,2.8],[47.11,2.19,6.1]],["518","马超",[43.9,0.82,5.79],[48.8,2.5,11.29]],["542","暃",[49.63,3.48,6.7],[51.45,16.69,14.9]],["533","阿古朵",[52.89,0.73,2.5],[52.17,1.53,4.3]],["146","露娜",[43.29,0.15,2.89],[50.91,0.46,3.9]],["167","孙悟空",[48.42,4.43,16.79],[49.95,3.72,16.5]],["195","百里玄策",[47.62,0.23,3.4],[50.54,0.46,6.89]],["107","赵云",[53.64,1.9,12.09],[50.87,3.24,13.69]],["150","韩信",[47.24,0.35,5.4],[49.21,0.31,7.5]],["646","刀锋宝贝",[51.7,17.82,14.0],[52.2,28.18,13.79]],["163","橘右京",[48.41,0.31,2.09],[50.26,0.1,2.8]],["131","李白",[51.92,0.51,4.89],[50.36,0.38,6.3]],["538","云缨",[52.85,0.6,5.29],[51.88,0.68,8.29]],["511","猪八戒",[48.64,3.9,8.29],[47.81,2.26,7.9]],["193","铠",[49.77,5.64,9.89],[50.15,3.28,9.39]],["517","大司命",[49.48,7.62,11.2],[48.42,0.78,7.0]],["137","司马懿",[53.09,1.54,2.89],[51.45,0.41,4.19]],["178","杨戬",[50.94,0.3,2.8],[49.07,0.24,3.79]],["130","宫本武藏",[49.21,7.01,8.2],[47.76,6.36,7.4]],["129","典韦",[48.89,3.18,7.99],[49.32,0.49,5.2]],["170","刘备",[54.47,4.23,7.0],[52.61,1.98,9.39]],["173","李元芳",[51.46,3.15,13.09],[50.55,0.43,5.4]],["528","澜",[48.12,2.91,8.29],[49.41,0.63,9.2]],["529","盘古",[48.51,6.76,3.29],[49.75,2.65,2.8]],["153","兰陵王",[46.25,5.75,8.39],[43.56,0.8,3.59]],["522","曜",[48.62,0.13,2.7],[50.34,0.06,4.3]],["549","心魔六耳",[51.67,10.49,14.39],[48.73,3.88,5.2]],["116","阿轲",[50.49,1.74,4.39],[50.05,0.13,2.09]]]]}</script>
+<script>
+const snap=JSON.parse(document.querySelector('#snapshot').textContent)
+const lanes=['游走','对抗路','中路','发育路','打野'], codes=['youzou','duikang','zhonglu','fayu','daye']
+const content=document.querySelector('.content')
+const main=document.querySelector('main'), dialog=document.querySelector('dialog')
+const symbols=[
+'M12 21 8 15 5 14 2 6 9 9 12 4 15 9 22 6 19 14 16 15Z M9 10 12 14 15 10 M12 14V21',
+'M5 3 10 6 19 18 17 20 5 8Z M14 19 20 13 M17 18 21 22 M19 3 14 6 12 9 M9 14 5 18 7 20 11 16 M4 13 10 19 M7 18 3 22',
+'M12 2 18 10 12 19 6 10Z M3 8 6 17 12 22 18 17 21 8 M12 7V12',
+'M3 4Q18 5 20 21L3 4 M4 20 20 4 M15 4H20V9 M7 14 3 15 3 21 9 21 10 17',
+'M12 22 6 16 3 6 10 12 12 2 14 12 21 6 18 16Z M12 22V14',
+'M12 2 15 9 22 10 17 15 18 22 12 18 6 22 7 15 2 10 9 9Z',
+'M4 12H20M12 4V20','M5 12 10 17 20 6','M6 6 18 18M6 18 18 6','M12 2 14 10 22 12 14 14 12 22 10 14 2 12 10 10Z'
+]
+function icon(i,fill=false){return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${symbols[i]}"/></svg>`}
+const tips={
+牛魔:'抓到机会先看队友距离。刺客没露头时，把二技能留给自家射手身边的第一波突进。',
+大禹:'提前走到下一波团战附近，先看队友能从哪边进场，再决定在哪里布置技能。',
+桑启:'跟着前排进草前，先找好能撤回的草丛。射手状态差时，先把血线抬起来再转线。',
+盾山:'先盯对面的关键飞行技能。能挡掉第一波消耗，就别为了背一个前排离开射手。',
+墨子:'从侧面找角度，等对手停下补兵再出炮。团战中给自己留一个撤回后排的位置。',
+项羽:'开团前先想清楚要把人推到哪。队友已经交了范围技能，就守住边缘，别把目标推出去。',
+白起:'清完线先靠近队友。大招尽量覆盖对面输出位，落点要在自家队友能跟上的范围内。',
+夏侯惇:'先用一技能试探，再决定要不要深入。己方输出还在赶路时，留住大招接第二波。',
+影:'从侧翼等对面先交控制，再贴近后排。进场前看一眼队友能不能同步跟进。',
+钟无艳:'清完线从侧面靠近，利用草丛缩短接近距离。别在队友还没到时就交位移追人。',
+曹操:'别把位移一次用完。先逼对手交控制，留一段位移贴身或退回兵线。',
+周瑜:'先铺火清线，再往打野那侧靠。压塔时把火区铺在对方清兵的路上。',
+扁鹊:'跟前排一起转线。团前先保持队友身上的印记，留好大招应对第一轮集火。',
+武则天:'清线后盯队友的控制，等目标交掉位移再接大招。被突脸时留二技能保命。',
+女娲:'先封窄路再补伤害。支援落点选在队友身后，避免一个人先落进人群。',
+干将莫邪:'先和队友拉开一个身位，等控制命中再出剑。对面刺客没露头就保留击退。',
+黄忠:'开大前先确认侧后方有没有人绕。位置暴露后及时收炮，换个输出点再架。',
+莱西奥:'把起飞留给对方突进。团战先打最近的安全目标，等对方退场再追击。',
+伽罗:'跟着能保护你的队友换线。敌方打野没露头时，宁可少点两下塔也别走到队伍最前。',
+刘备:'先看相邻两路谁能先动，再决定进不进野区。贴近目标前留好大招应对控制。',
+云缨:'抓人前想好要留哪段控制。击杀后先看附近的塔和龙，再回头刷野。',
+赵云:'先看对方后排交不交位移，再用大招切入。没击中就拉开，等下一轮技能。',
+阿古朵:'优先围绕有线权的队友推进。压塔前先等兵线进塔，别让队友分散追人。'
+}
+const focus=['每次进河道前，确认中路和打野谁能先赶到。','每次离开边路前，先看下一波兵在哪相遇。','清完线就给边路信号，沿有队友的一侧转线。','团战开始前先找对面打野，没看到就留好保命技能。','动龙前先数双方到场人数，再看相邻两路的兵线。']
+const suggestions=[['牛魔','桑启','盾山'],['白起','影','夏侯惇'],['扁鹊','女娲','干将莫邪'],['黄忠','莱西奥','伽罗'],['刘备','云缨','赵云']]
+const key='star.rank.v1'
+let state={pool:[],logs:[]},lane=0,mode=0,view='board',term='',chosen,timeout
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.pool&&saved?.logs)state=saved}catch{}
+function notice(msg){const el=document.querySelector('#toast');clearTimeout(timeout);el.textContent=msg;el.hidden=false;timeout=setTimeout(()=>el.hidden=true,2600)}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{notice('浏览器未允许本地保存，本次记录仅临时有效')}}
+const heroes=snap.lanes.map((rows,l)=>rows.map(([id,n,a,b])=>({id,n,a,b,l,key:l+'-'+id})))
+const all=heroes.flat(), lookup=resolveHero
+const media='https://game.gtimg.cn/images/yxzj/img201606/'
+const imageId=h=>h.id.slice(0,3)
+function avatar(h){let id=imageId(h);return `<span class="avatar">${h.n[0]}<img loading="lazy" alt="" src="${media}heroimg/${id}/${id}.jpg" onerror="this.remove()"></span>`}
+const pct=v=>v==null?'—':v.toFixed(2)+'%'
+const easy=h=>h.a&&h.b&&Math.max(h.a[1],h.b[1])<10
+const floor=h=>Math.min(h.a?.[0]||0,h.b?.[0]||0)
+const strong=h=>floor(h)>50
+const active=h=>state.pool.includes(h.key)
+function source(l,s=0){return 'https://m.91m.top/ranking/lane/'+codes[l]+'/'+(s?'1350':'quanfenduan')}
+function picks(l){
+ const valid=heroes[l].filter(strong).sort((a,b)=>floor(b)-floor(a))
+ const curated=suggestions[l].map(n=>valid.find(h=>h.n===n)).filter(Boolean)
+ const low=valid.filter(easy)
+ return [...new Set([curated.find(easy)||low[0],...curated,...low,...valid,...heroes[l]].filter(Boolean))].slice(0,3)
+}
+function star(h){return `<button class="star ${active(h)?'gold':''}" title="${active(h)?'移出':'加入'}英雄池" aria-label="${active(h)?'移出':'加入'}${h.n}" onclick="event.stopPropagation();toggle('${h.key}')">${icon(5,active(h))}</button>`}
+function toggle(k){
+ const removing=state.pool.includes(k)
+ setPool(removing?state.pool.filter(x=>x!==k):[...state.pool,k],removing?state.current:k)
+ notice(removing?'已移出英雄池，历史战绩保留':'已加入我的英雄池')
+ save()
+ if(dialog.open)dialog.close()
+ draw()
+}
+function banner(){
+ const list=picks(lane), h=chosen||list[0], id=imageId(h)
+ return `<section class="banner"><img class="art" alt="" src="${media}skin/hero-info/${id}/${id}-bigskin-1.jpg" onerror="this.remove()">
+ <div class="copy"><div class="tiny">${icon(9,true)} ${lanes[lane]}${h===list[0]?'首练':'推荐'}　·　${easy(h)?'禁用少':strong(h)?'双榜胜率过半':'备选'}</div>
+ <h1>${h.n}</h1>
+ <p>${tips[h.n]||focus[lane]}</p>
+ <div class="row"><button class="btn" onclick="toggle('${h.key}')">${icon(active(h)?7:6)}${active(h)?'已加入':'加入英雄池'}</button><button class="btn dim" onclick="detail('${h.key}')">看数据</button></div></div>
+ <div class="picks">${list.map((x,i)=>`<button class="${x===h?'on':''}" aria-label="切换到${x.n}" title="${x.n}" onclick="pick(${i})">${avatar(x)}</button>`).join('')}</div></section>`
+}
+function pick(i){chosen=picks(lane)[i];document.querySelector('.banner').outerHTML=banner()}
+function changeLane(l){lane=l;term='';chosen=null;mode=0;showBoard()}
+function draw(){if(view==='coach')showCoach();else if(view==='board')showBoard();else showPlan()}
+function nav(v){
+ if(view!==v)content.scrollTop=0
+ view=v
+ for(const id of ['coach','board','mine'])document.getElementById(id).className=id===view?'on':''
+ document.querySelector('#date').textContent=snap.date.slice(5).replace('-','/')+' 榜单 · 更新说明'
+}
+function showBoard(){
+ nav('board')
+ main.innerHTML=`<div class="role">${lanes.map((l,i)=>`<button class="${lane===i?'on':''}" onclick="changeLane(${i})">${icon(i)}${l}</button>`).join('')}
+ <a href="${source(lane)}" class="muted push wide" target="_blank" rel="noopener">打开${lanes[lane]}原榜 ↗</a></div>
+ ${banner()}
+ <div class="title"><h2>${lanes[lane]}强势榜</h2><button class="muted" onclick="about()">${snap.date} ⓘ</button>
+ <div class="tools"><div class="tabs">${['双榜强势','低禁用','全分段','1350+'].map((x,i)=>`<button class="${i===mode?'on':''}" onclick="mode=${i};showBoard()">${x}</button>`).join('')}</div>
+ <input type="search" aria-label="搜本路英雄" placeholder="搜英雄" oninput="term=this.value;table()"></div></div>
+ <div id="table" class="panel"></div>`
+ document.querySelector('input').value=term;table()
+}
+function table(){
+ const s=mode===3?'b':'a'
+ const query=term.trim()
+ const rows=heroes[lane].filter(h=>h.n.includes(query)&&(query||(mode<=1?strong(h)&&(!mode||easy(h)):h[s]))).sort((a,b)=>mode<2?floor(b)-floor(a):(b[s]?.[0]||0)-(a[s]?.[0]||0))
+ const label=mode===3?'1350+':'全分段'
+ const explain=query?'搜索覆盖本路所有已收录英雄，缺失数据以横线表示。':mode<2?'两组胜率都高于 50%，按较低的那组从高到低排。'+(mode===1?'两组禁用率均低于 10%。':''): '按'+label+'胜率从高到低排。'
+ document.querySelector('#table').innerHTML=`<table><thead><tr><th>#</th><th>英雄</th><th>全分段胜率</th><th>1350+ 胜率</th><th class="wide">${label}出场率</th><th><span class="wide">${label}</span>禁用率</th><th>星标</th></tr></thead><tbody>
+ ${rows.map((h,i)=>`<tr onclick="detail('${h.key}')"><td>${query?'·':i+1}</td><td><button class="name">${avatar(h)}${h.n}</button></td>
+ ${[h.a,h.b].map(x=>`<td class="${x?.[0]>50?'good':''}">${pct(x?.[0])}</td>`).join('')}
+ <td class="wide">${pct(h[s]?.[2])}</td><td class="${h[s]?.[1]>=30?'high':''}">${pct(h[s]?.[1])}</td><td>${star(h)}</td></tr>`).join('')}
+ </tbody></table>${rows.length?'':'<div class="empty">本路没有符合条件的英雄，换个分路或筛选试试。</div>'}
+ <div class="hint">${explain} 禁用率取${label}。点英雄看两组详情。　<a class="gold" href="${source(lane,mode===3)}" target="_blank" rel="noopener">查看原榜 ↗</a></div>`
+}
+function modal(title,html){
+ dialog.innerHTML=`<div class="row"><h2>${title}</h2><button aria-label="关闭" class="push" onclick="dialog.close()">${icon(8)}</button></div>${html}`
+ if(!dialog.open)dialog.showModal()
+}
+dialog.onclick=e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
+function detail(k){
+ const h=lookup(k),a=h.a,b=h.b
+ const g=guideFor(k)
+ const why=!a&&!b?'原榜没有收录这个分路的数据，这里只提供打法建议。':!a||!b?'只有一组数据，暂时无法判断跨分段表现。':(strong(h)?'两组胜率都过半。':'至少有一组胜率没过半，优先考虑自己的熟练度。')+(easy(h)?'两边禁用都少，适合固定练。':Math.max(a[1],b[1])>=30?'有一组禁用率达到三成以上，建议另备一手。':'')+(Math.min(a[2],b[2])<3?'有一组出场率低于 3%，要留意样本偏差。':'')
+ modal(lanes[h.l]+' · '+h.n,`<div class="panel"><table><thead><tr><th>分段</th><th>胜率</th><th>出场率</th><th>禁用率</th></tr></thead><tbody>${[a,b].map((x,i)=>`<tr><td>${i?'1350+':'全分段'}</td>${[0,2,1].map(j=>`<td>${pct(x?.[j])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p>${why}</p><h3 class="gold">下一局练什么</h3><p>${g?.goal||tips[h.n]||focus[h.l]}</p>
+ ${g?`<p><button class="gold" onclick="showCoach('${k}')">查看分阶段打法，练习实战判断 ›</button></p>`:''}
+ <div class="row"><button class="btn" onclick="toggle('${k}')">${active(h)?'移出英雄池':'加入英雄池'}</button><button class="btn dim" onclick="record('${k}')">记一局</button></div>
+ <p><small>${snap.date}　<a href="${source(h.l)}" target="_blank" rel="noopener">全分段原榜 ↗</a>　<a href="${source(h.l,1)}" target="_blank" rel="noopener">1350+ 原榜 ↗</a></small></p>`)
+}
+const reasons=['无明显失误','视野不足','进场太早','没管兵线','追人掉点','没转推塔']
+const tasks=['下一局继续保持同样的节奏。','往前走之前先数小地图上露头的敌人，缺人时和队友一起探。','交位移前先确认队友能跟上，不能就留控制反打。','每次转线前看一下离自家塔最近的兵线。','对手进没视野的区域就停，回头看兵线。','打赢后先看哪条线能推塔，没兵再考虑拿野区资源。']
+function showPlan(){
+ nav('mine')
+ const saved=state.pool.map(lookup).filter(Boolean)
+ const last=state.logs.slice(0,10)
+
+ main.innerHTML=`<div class="title"><h2>排位复盘</h2><button class="btn push" onclick="record()">${icon(6)}记一局</button></div>
+ ${myReview()}<div class="plan"><section><div class="panel">
+ ${saved.map(h=>{const logs=state.logs.filter(g=>g.k===h.key).slice(0,10),w=logs.filter(g=>g.win).length;return `<div class="entry"><button class="name" onclick="detail('${h.key}')">${avatar(h)}<span>${h.n}<br><small>${lanes[h.l]}</small></span></button><small class="push">${logs.length?'近 '+logs.length+' 局 · '+w+' 胜':'还没记录'}</small><button class="btn dim" onclick="record('${h.key}')">记一局</button>${star(h)}</div>`}).join('')||`<div class="note"><h3>添加想练的英雄</h3><p>在英雄池里选分路和英雄，或直接点亮榜单上的星标。</p><button class="btn" onclick="editPool()">编辑英雄池</button></div>`}
+ </div><div class="title"><h3>近期排位</h3><small>仅保存在这个浏览器</small></div><div class="panel">${last.map((g,i)=>`<div class="entry"><b class="${g.win?'good':'high'}">${g.win?'胜':'负'}</b>${g.name} <small>${lanes[g.l]} · ${reasons[g.reason]}${g.done==null?"":" · "+["未做到","已做到","没遇到"][g.done]}</small><small class="push">${g.day}</small><button class="muted" onclick="removeLog(${i})">删除</button></div>`).join('')||'<div class="empty">打完一局，记下结果和最想改的一件事。</div>'}</div></section>
+ <aside class="panel note"><h3 class="gold">补位练习</h3>
+ ${lanes.map((l,i)=>i<2?'':`<button class="row" onclick="changeLane(${i})">${icon(i)} ${l} · ${picks(i)[0].n} ›</button><p class="muted">${focus[i]}</p>`).join('')}</aside></div>`
+}
+function removeLog(i){if(confirm('删除这条排位记录？')){state.logs.splice(i,1);save();showPlan()}}
+// 每个场景依次为局面、两种行动、建议选项下标、关键判断和改变选择的条件。
+const guides=[
+ {id:'108',l:0,n:'墨子',adjust:'把二技能命中当成一次提醒。先看小地图上最近的队友，再向前迈一步。没人跟就留住一技能。',role:'主练消耗',title:'打中以后，先看谁能跟上',
+ fit:'队友有前排，你能从侧面消耗时优先练。若你是唯一能拦刺客的人，别追着残血冲进人群。',
+ goal:'回想最后一次命中二技能。交位移前，你确认队友能跟上了吗？',
+ plan:['站到兵线侧面，等对手停下补兵再出炮。打空就回到射手能照应的位置。','龙团前从己方一侧找角度，先把对面清线的人逼退，再陪队友往前站。','刺客还没露头，留一技能调位置，大招保护输出。确认他远在另一路再考虑先手。'],
+ cases:[
+ ['你在中路一炮打中对方法师。己方打野还在刷野，射手在收线，对面刺客没露头。','一技能贴近，接大招延长控制','原地压住路口，等队友清完线',1,'这一炮已经压低了法师的血量。你独自贴上去，刺客就能反打。趁法师后撤，先帮队友守住河道入口。','如果打野已经绕到法师身后，敌方刺客也在另一侧露头，就能往前接控。'],
+ ['对手在塔下清兵，你的二技能连续被前排挡住。己方边路已经占住侧草。','往己方边路那侧挪，斜着打清线的人','继续从正面消耗前排，等他退',0,'正面容易被同一名坦克挡住。用已占住的侧面改变弹道，能直接威胁清线的人。','侧草没有视野时别独自绕，先在正面等队友。'],
+ ['最后一波团，己方射手有赏金。对面刺客跳进他身边，你能贴到刺客，对面后排在撤。','追后排补炮，分割敌人','回身用近身控制拦刺客',1,'射手活下来才有持续输出。贴在他旁边控住已经交位移的刺客，比追远处的残血更有把握。','射手已经安全、身旁有队友保护，才能向前压退路。']
+ ]},
+ {id:'114',l:0,n:'刘禅',adjust:'进攻前先标记要拆的塔。把追击的终点设在这座塔，兵到就转头点塔。',role:'推进备选',title:'赢下一波，带走一座塔',
+ fit:'墨子被禁、队里需要人顶在前面，或射手能跟着拆塔时练刘禅。队友没到时，干扰防御塔也换不来推进。',
+ goal:'最近一次打退对手且有兵进塔时，你先带队拆塔了吗？',
+ plan:['先帮队友把线送进塔，观察对面打野的位置。有兵、有队友，才值得上前干扰塔。','拆塔时错开一技能强化普攻和二技能。有人绕后就停手，留一次控制给射手身边。','团赢先找最近能进塔的兵线。没有兵就去接下一波，别带人一路追到野区。'],
+ cases:[
+ ['对方射手残血闪现进野区。你家射手状态好，兵线已经进塔，对面打野在上路。','集火外塔，先让射手安全点塔','加速进野区找残血，拿完人头再推',0,'残血已经暂时不能守塔。追人会消耗兵线存活的时间，先拆塔能让下波更容易转中。','若塔下没有兵且打野已封住退路，才值得一起追。'],
+ ['你要开一技能冲对面射手，身后己方射手没闪，敌方刺客正从侧面靠近他。','冲进对方后排，让刺客没人接应','转身留击飞和眩晕，挡第一波切入',1,'对面射手还远，刺客却已经到身边。先保住能持续点塔的人，再重新组织进攻。','如果队友已经控住刺客，己方突进也就位，再跟进开后排。'],
+ ['中塔只剩一点血，但最后一个小兵马上阵亡，己方射手正在回城，对面三人消失。','等下一波线，先往己方安全侧站','靠干扰再硬拆一轮',0,'这轮缺的是跟进伤害和视野。拿自己的命赌塔，可能让队友下一波少一个前排。','已确定无人能赶来、自己有把握马上拆掉并撤回时，可以直接收塔。']
+ ]},
+ {id:'505',l:0,n:'瑶',adjust:'双方碰面前先找两个人，谁会先挨打，谁能接着输出。先保前者，再看能否安全落地转盾。',role:'保护核心',title:'护盾给下一秒会被打的人',
+ fit:'队友已经有前排，且有人能持续输出时更好发挥。先观察谁即将进场，别整局固定跟一个人。',
+ goal:'最近一波接团前，你有没有根据威胁换保护目标，或确认当前队友最需要盾？',
+ plan:['走在安全的一侧，用一技能确认附近草丛动静，再陪输出过河。','打野撤出、敌人向射手转火时，看好落点，再把保护转给射手。','盾快破且有安全落点时主动下来，争取下一轮盾。队友正吃爆发时先让盾吸收伤害。'],
+ cases:[
+ ['打野刚退回己方塔后，射手在附近点塔。对面刺客刚从河道露头转向射手，你能安全落地。','继续跟打野，等他再进场','先提醒射手后撤，下车靠向他并留一技能',1,'现在两人的危险程度反过来了。先拦接近射手的人，等大招可用再补盾。','若下车要穿过对方人群，先保证自己能活着接下一轮。'],
+ ['团战暂时拉开，队友已退到安全区，护盾只剩一小截。','安全位置主动下来，准备下一轮盾','一直附身，等下一波伤害把盾打破',0,'主动结束附身能缩短等待下一次大招的时间。此时没有伤害压力，可以利用空档。','如果高额伤害已经要打到队友，先让剩余护盾生效。']
+ ]},
+ {id:'152',l:0,n:'王昭君',adjust:'先试一局只把二技能接在队友控制后面。附近没人能先手，就留着防突进。',role:'游走控场',title:'等队友先控，再把路封住',
+ fit:'这里练的是游走。队里有能先手的前排，冰冻更容易接上。没人探路时，别走第一个。',
+ goal:'最近一次放二技能，你是在接队友的控制、封必经路或保护后排吗？',
+ plan:['走队友清过的一侧，用一技能减速，等目标走位受限再交二技能。','队友先控人，二技能接落点。对手还有位移，就把技能放在他必须经过的狭口。','守塔时大招覆盖进塔兵线和入口。刺客未进场，二技能留给己方射手脚下。'],
+ cases:[
+ ['龙坑入口狭窄。对方法师还攥着位移，己方前排马上能控住最先过来的敌人。','先冻远处法师现在站的位置','先减速封口，看到队友控住再接冰冻',1,'二技能有延迟，直接猜位移很容易落空。先让对面难以进场，再把队友的控制接长。','对面已经交完位移、又只能走狭口时，可以提前封退路。'],
+ ['对面带兵上高地，己方清线英雄还没复活，刺客在侧面等进场。','大招先清塔前兵，留二技能护后排','大招压远处法师，二技能用来清兵',0,'先让兵线消失，对方很难继续站在高地前输出。保留冰冻能让刺客不敢直接贴脸。','如果队友能马上清兵，大招就能更多用来隔开对方前后排。']
+ ]},
+ {id:'166',l:1,n:'亚瑟',adjust:'团前先点一下最可能切入的敌人头像提醒队友。第一波先站在射手一侧，等他进来。',role:'补位优先',title:'一技能的沉默，留给关键人',
+ fit:'需要有人跟团、限制突进时先用熟悉的亚瑟。对方打野没出现，别把第一下强化普攻交给前排。',
+ goal:'最后一次关键团，你的沉默打断了对手切后排或释放关键技能吗？',
+ plan:['二技能清完线，先看中路有没有人数优势。赶不上就报消失，别沿着没视野的河道硬追。','提前站在己方输出和侧草之间，等突进靠近再用一技能强化普攻接沉默。','打完第一轮后回头看射手。对手退远就护着兵线推进，等技能转好再压。'],
+ cases:[
+ ['你守在射手侧面，对方坦克走上来吃伤害。敌方打野刚从侧草准备切射手。','交沉默给坦克，先打最近的人','把一技能强化普攻留给进来的打野',1,'这一波真正能威胁射手的是突进。沉默交给他，能给射手留出拉开距离的时间。','前排正在引导关键技能、打野已露在远端时，可以优先打断前排。'],
+ ['对手先清完线往中路走。大波兵马上进你方塔，中路两名队友已往塔后撤。','报对手消失，清完塔下线再从安全侧靠中','立即沿河道追他，避免中路少人',0,'中路已经退开，盲追容易被蹲，还会白丢一波线。信号先到，人清完线再到。','若中路已经接团且你一步就能赶到，可以先参团。']
+ ]},
+ {id:'144',l:1,n:'程咬金',adjust:'带线前先选退路。对面中野同时消失就退一段，等他们重新露头再往前。',role:'带线牵制',title:'把人带回来，自己活着走',
+ fit:'队友能守住正面、你能安全推远端线时再带深。队伍正在守高地，先判断回防来不来得及。',
+ goal:'最近一次边带引来回防，你有没有在被包围前撤出，并提醒队友拿另一侧资源？',
+ plan:['出河道前看敌方有几个人露头，先留一技能撤退。看不见人就在安全边界清兵。','两个人从正面消失，优先退到有视野的地方。看到他们回防，就给队友发进攻信号。','敌方兵线快到己方高地时先看回城窗口。换不掉对方高地就别拿自家水晶冒险。'],
+ cases:[
+ ['你在带深线，两名对手已经回头包你。队友四人在另一侧准备推塔，你的一技能还在。','发信号让队友压塔，自己拉开保命','跳上去拖久一点，拼掉一个再走',0,'两人回来已经形成另一侧的人数差。活下来能继续牵制，送掉反而让他们安心回正面。','若撤退路线被完全封死，再考虑用技能拖到队友完成推进。'],
+ ['你在对面边路二塔外，兵还远。对面五人带兵逼高地，队友只有三人能守，你能安全回城。','等兵到再推二塔','立刻回城，先断这波推进',1,'你还没兵，短时间换不到建筑。早点回去清线，才能保留下一波带线的机会。','如果兵已经到对方水晶边、队友又能拖住，可以继续施压。']
+ ]}
+]
+// 分路和英雄共同标识一条练习记录。其他分路的胜率不能代填。
+const catalog=new Map(Object.entries({"105":"廉颇","106":"小乔","107":"赵云","108":"墨子","109":"妲己","110":"嬴政","111":"孙尚香","112":"鲁班七号","113":"庄周","114":"刘禅","115":"高渐离","116":"阿轲","117":"钟无艳","118":"孙膑","119":"扁鹊","167":"孙悟空","549":"心魔六耳","120":"白起","121":"芈月","123":"吕布","124":"周瑜","126":"夏侯惇","127":"甄姬","128":"曹操","129":"典韦","130":"宫本武藏","131":"李白","132":"马可波罗","133":"狄仁杰","134":"达摩","135":"项羽","136":"武则天","139":"老夫子","140":"关羽","141":"貂蝉","142":"安琪拉","144":"程咬金","146":"露娜","148":"姜子牙","149":"刘邦","150":"韩信","152":"王昭君","153":"兰陵王","154":"花木兰","156":"张良","157":"不知火舞","162":"娜可露露","163":"橘右京","166":"亚瑟","168":"牛魔","169":"后羿","170":"刘备","171":"张飞","173":"李元芳","174":"虞姬","175":"钟馗","178":"杨戬","183":"雅典娜","184":"蔡文姬","186":"太乙真人","180":"哪吒","190":"诸葛亮","192":"黄忠","191":"大乔","187":"东皇太一","182":"干将莫邪","189":"鬼谷子","193":"铠","196":"百里守约","195":"百里玄策","194":"苏烈","198":"梦奇","179":"女娲","501":"明世隐","199":"公孙离","176":"杨玉环","502":"裴擒虎","197":"弈星","503":"狂铁","504":"米莱狄","125":"元歌","510":"孙策","137":"司马懿","509":"盾山","508":"伽罗","312":"沈梦溪","507":"李信","513":"上官婉儿","515":"嫦娥","511":"猪八戒","529":"盘古","505":"瑶","506":"云中君","522":"曜","518":"马超","523":"西施","525":"鲁班大师","524":"蒙犽","531":"镜","527":"蒙恬","533":"阿古朵","536":"夏洛特","528":"澜","537":"司空震","155":"艾琳","538":"云缨","540":"金蝉","542":"暃","534":"桑启","548":"戈娅","521":"海月","544":"赵怀真","545":"莱西奥","564":"姬小满","514":"亚连","159":"朵莉亚","563":"海诺","519":"敖隐","517":"大司命","582":"元流之子(法师)","581":"元流之子(坦克)","577":"少司缘","558":"影","177":"苍","550":"空空儿","584":"元流之子(射手)","151":"孙权","172":"蚩奼","585":"元流之子(辅助)","188":"大禹","583":"元流之子(刺客)","547":"卢雅那","138":"王维","646":"刀锋宝贝","632":"绯泪","648":"星葵","633":"卡芬妮","652":"索文","630":"莉莉安","649":"皮皮","50701":"李信·光信","50702":"李信·暗信"}))
+for(const h of all)catalog.set(h.id,h.n)
+const laneLessons=[
+ ['先看谁能跟上，再进河道','你进河道时，最近的队友能马上支援吗？',
+ ['看中路和打野的路线，跟能先到的人一起占河道。','过河前找好退路。敌人消失时先退到能被队友照应的位置。','观察谁在切后排。己方核心被盯上时，先帮他拉开距离。'],
+ ['中路还没清完线，打野正在另一侧。河道连续两人消失。','先站在己方入口报信号','独自过河确认位置',0,'队友赶不到，你遇到埋伏就很难撤。','等中路清完，和队友一起向前拿视野。']],
+ ['清完这波线，再决定去哪里','支援前，你看过边路下一波兵线吗？',
+ ['先看对方抢线速度，确认敌方打野位置再压线。','清线后观察中路，支援来不及就提前发信号。','队友准备打团时，先确定边线能否安全放下。'],
+ ['敌方边路先转中，己方中路已经退回塔下，一大波兵即将进你的塔。','沿河道追过去','发信号，先把兵线接住',1,'中路有撤退空间，追慢一步容易丢线又被蹲。','如果队友已经交战且你能马上赶到，优先支援。']],
+ ['清完线，先找安全的转线方向','你上次转线时，沿途有队友接应或有视野吗？',
+ ['观察两侧河道，站在有队友的一侧清线。','对面中路消失先给边路发信号，再从安全位置靠近。','队友开团后从侧后方跟进，保留撤回塔下的路线。'],
+ ['对手先离开中路，河道没有视野，打野在己方野区。','发信号，和打野一起转线','走河道抄近路',0,'直线虽近，但可能撞进埋伏。','河道已被队友控制时可以走近路。']],
+ ['先找到刺客，再决定往前走多远','上一波团，你有在交保命技能前确认对方打野的位置吗？',
+ ['补兵时留意对面游走动向，没人保护就缩短站位。','收完线先看野区入口，跟队友一起往中路走。','站在队友能回身保护的位置，先打最近的安全目标。'],
+ ['对手残血进草，己方游走回城，对面打野没露头。','交位移追人','回到兵线后面等队友',1,'对面残血已无法继续压线，没必要用自己的发育换风险。','队友已占住草丛，对方打野在远端露头时再向前。']],
+ ['先确认谁能到场，再开龙','开龙前，你有确认相邻两路谁能先到吗？',
+ ['先看哪条路更有机会配合，再安排刷野路线。','抓人后看兵线和附近的塔，别追进没有视野的野区。','争资源时先数人数，给自己留好进退路线。'],
+ ['对面中路先清完线，己方双人路刚回城，附近的龙还没人打。','先发信号等队友，观察另一侧资源','立刻开龙抢时间',0,'相邻两路都不能先支援，容易被对方包住。','对方多人在远端露头且能安全打完时，可以直接动龙。']]
+]
+function resolveHero(k){
+ const h=all.find(x=>x.key===k)
+ if(h)return h
+ const parts=/^([0-4])-(\d+)$/.exec(k)
+ if(!parts||!catalog.has(parts[2]))return
+ const id=parts[2]
+ return {id,l:+parts[1],key:k,n:catalog.get(id),a:null,b:null}
+}
+function makeGuide(h){
+ const preset=guides.find(g=>g.l===h.l&&g.id===h.id)
+ if(preset)return {...h,...preset}
+ const [title,goal,plan,question]=laneLessons[h.l]
+ const fit=h.a||h.b?tips[h.n]||focus[h.l]:focus[h.l]
+ return {...h,title,goal,plan,fit,role:'分路训练',adjust:plan[1],cases:[question],generic:true}
+}
+const defaults=guides.map(g=>g.l+'-'+g.id)
+let roster=[],current,scene=0,answer=null
+const guideFor=k=>roster.find(g=>g.key===k)
+function setPool(keys,preferred=state.current){
+ state.pool=[...new Set(keys)].filter(k=>lookup(k))
+ state.customPool=true
+ roster=state.pool.map(k=>makeGuide(lookup(k)))
+ current=guideFor(preferred)||roster[0]
+ state.current=current?.key
+ scene=0;answer=null
+}
+setPool(state.customPool?state.pool:[...defaults,...state.pool])
+let draft
+function editPool(){
+ draft=state.pool.slice()
+ modal('编辑英雄池',`<div class="editor">
+ <div class="pickrow"><select id="newLane" aria-label="添加到哪条分路" onchange="matches(true)">${laneOptions(current?.l??lane)}</select><input id="find" type="search" placeholder="搜英雄名，支持跨路添加" aria-label="搜索英雄名" oninput="matches(true)"></div>
+ <div id="matches"></div>
+ <div class="row"><strong id="count"></strong><small>换路、排序或移出</small></div>
+ <div id="draft"></div>
+ <div class="row"><button class="muted" onclick="draft=defaults.slice();paintDraft()">恢复初始六位</button><button class="push" onclick="dialog.close()">取消</button><button class="btn" onclick="applyPool()">保存</button></div></div>`)
+ paintDraft()
+ dialog.scrollTop=0
+}
+function laneOptions(l){return lanes.map((n,i)=>`<option value="${i}" ${l===i?'selected':''}>${n}</option>`).join('')}
+function matches(reset=false){
+ if(reset)document.querySelector('#matches').scrollTop=0
+ const l=+document.querySelector('#newLane').value
+ const query=document.querySelector('#find').value.trim()
+ const ids=[...new Set([...heroes[l].map(h=>h.id),...catalog.keys()])]
+ const found=ids.filter(id=>catalog.get(id).includes(query))
+ document.querySelector('#matches').innerHTML=found.map(id=>{
+  const k=l+'-'+id,h=lookup(k),picked=draft.includes(k)
+  return `<button ${picked?'disabled':''} onclick="addPick('${k}')">${avatar(h)}<span>${h.n}<small>${picked?'已添加':h.a||h.b?'＋ 添加':'＋ 暂无分路数据'}</small></span></button>`
+ }).join('')||'<small>没有找到这个英雄，试试名字中的一个字。</small>'
+}
+function paintDraft(){
+ document.querySelector('#count').textContent='已选 '+draft.length+' 位'
+ document.querySelector('#draft').innerHTML=draft.map((k,i)=>{
+  const h=lookup(k)
+  return `<div class="member">${avatar(h)}<strong>${h.n}</strong><select aria-label="${h.n}的分路" onchange="moveLane(${i},this)">${laneOptions(h.l)}</select>
+  <button aria-label="上移${h.n}" onclick="swapPick(${i},-1)" ${i?'':'disabled'}>↑</button>
+  <button aria-label="下移${h.n}" onclick="swapPick(${i},1)" ${i===draft.length-1?'disabled':''}>↓</button>
+  <button aria-label="移出${h.n}" onclick="draft.splice(${i},1);paintDraft()">${icon(8)}</button></div>`
+ }).join('')||'<small>从上方添加英雄。移出英雄会保留历史战绩。</small>'
+ matches()
+}
+function addPick(k){
+ if(draft.includes(k))return
+ draft.push(k);paintDraft()
+ document.querySelector('#draft').lastElementChild.scrollIntoView({block:'nearest'})
+}
+function swapPick(i,d){
+ const j=i+d
+ const [k]=draft.splice(i,1)
+ draft.splice(j,0,k)
+ paintDraft()
+ document.querySelector('#draft').children[j].scrollIntoView({block:'nearest'})
+}
+function moveLane(i,select){
+ const h=lookup(draft[i]),k=select.value+'-'+h.id
+ if(draft.includes(k)){select.value=h.l;select.setCustomValidity('这个分路已经有该英雄');select.reportValidity();select.setCustomValidity('');return}
+ draft[i]=k;paintDraft()
+}
+function applyPool(){
+ const firstNew=draft.find(k=>!state.pool.includes(k))
+ setPool(draft,firstNew||state.current)
+ dialog.close();save();showCoach()
+}
+const recent=k=>state.logs.filter(g=>g.k===k).slice(0,10)
+function stats(g){
+ const r=recent(g.key), failed=r.filter(x=>!x.win)
+ const trials=r.filter(x=>x.done===0||x.done===1)
+ const misses=trials.filter(x=>!x.done).length
+ const errors=failed.map(x=>x.reason).filter(Boolean)
+ const common=errors.sort((a,b)=>errors.filter(z=>z===b).length-errors.filter(z=>z===a).length)[0]
+ const repeats=errors.filter(a=>a===common).length
+ return {r,failed,trials,misses,common,repeats}
+}
+function coaching(g){
+ const {r,failed,trials,misses,common,repeats}=stats(g)
+ if(repeats>=2)return `最近 ${failed.length} 场败局中，${repeats} 场你标了「${reasons[common]}」。${tasks[common]}`
+ if(misses>=2)return `最近 ${trials.length} 次有机会练习，你有 ${misses} 次没做到。${g.adjust}`
+ if(trials.length>=3&&!misses)return `最近 ${trials.length} 次有机会都做到了。下局试试第二种局面，观察条件变化时什么时候要换打法。`
+ return r.length?'目前记录还少。输赢和目标是否做到分开记，先找连续几局出现的同一个问题。':g.fit
+}
+function summary(g){
+ const {r,failed,trials,misses}=stats(g)
+ if(!r.length)return '暂无个人战绩'
+ return `近 ${r.length} 局 ${r.length-failed.length} 胜 ${failed.length} 负${trials.length?'　目标达成 '+(trials.length-misses)+'/'+trials.length:''}`
+}
+function showCoach(k=current?.key){
+ if(dialog.open)dialog.close()
+ nav('coach')
+ const heading=`<div class="title poolTitle"><h2>我的英雄池</h2><small>${roster.length} 位</small>
+ <button class="muted push" onclick="comparePool()" ${roster.length?'':'hidden'}>数据对比</button>
+ <button class="btn" onclick="editPool()">${icon(6)}编辑英雄池</button></div>`
+ if(!roster.length){
+  main.innerHTML=heading+'<div class="panel empty">英雄池还没有英雄。点击「编辑英雄池」添加，也可以去榜单点星标。</div>'
+  return
+ }
+ const g=guideFor(k)||current
+ if(current.key!==g.key){scene=0;answer=null;content.scrollTop=0}
+ current=g
+ if(state.current!==g.key){state.current=g.key;save()}
+ main.innerHTML=`${heading}
+ <div class="pool">${roster.map(x=>`<button class="${x===g?'on':''}" aria-pressed="${x===g}" onclick="showCoach('${x.key}')">${avatar(x)}<span>${x.n}<small>${lanes[x.l]}</small></span></button>`).join('')}</div>
+ <section class="banner training"><img class="art" alt="" src="${media}skin/hero-info/${imageId(g)}/${imageId(g)}-bigskin-1.jpg" onerror="this.remove()">
+ <div class="copy"><div class="tiny">${icon(g.l)} ${lanes[g.l]}　/　${g.n}　·　${g.role}</div>
+ <h1>${g.title}</h1><p>${g.fit}</p>
+ <div class="row"><button class="btn" onclick="record('${g.key}')">${icon(6)}赛后记一局</button><button class="btn dim" onclick="detail('${g.key}')">看英雄数据</button></div></div>
+ </section>
+ <div class="lesson">
+ <section class="panel note"><div class="row"><h3>这局怎么打</h3><button class="muted push" onclick="changeLane(${g.l})">看${lanes[g.l]}榜 ↗</button></div>
+ ${g.plan.map((t,i)=>`<div class="step"><b>${(g.generic?['开局','转线','团战']:g.n==='刘禅'?['压线','拆塔','团后']:g.n==='程咬金'?['出线','牵制','回防']:g.n==='亚瑟'?['清线','接团','拉开']:g.n==='瑶'?['探路','换人','补盾']:['开局','转线','团战'])[i]}</b><span>${t}</span></div>`).join('')}
+ <div class="goal"><b class="gold">打完问自己</b><p>${g.goal}</p><button onclick="showPlan()" class="muted">${summary(g)}　›</button></div>
+ ${recent(g.key).length?`<p class="feedback">${coaching(g)}</p>`:''}
+ </section>
+ <section class="panel note" id="case" aria-live="polite"></section>
+ </div>`
+ drawCase()
+}
+function drawCase(){
+ const g=current,[q,a,b,correct,why,change]=g.cases[scene]
+ document.querySelector('#case').innerHTML=`<div class="row"><h3>${g.generic?'分路判断':'换你来判断'}</h3><span class="muted push">${g.n}　${scene+1} / ${g.cases.length}</span></div>
+ <p>${q}</p>
+ ${[a,b].map((t,i)=>`<button class="choice ${answer===null?'':i===correct?'yes':answer===i?'no':''}" onclick="answer=${i};drawCase()" ${answer!==null?'disabled':''}><b>${i?'B':'A'}</b> ${t}</button>`).join('')}
+ ${answer===null?'<p class="muted">选一个行动，看看什么情况下应该换个打法。</p>':`<div class="result"><b class="${answer===correct?'good':'gold'}">${answer===correct?'判断一致':'我更建议选 '+(correct?'B':'A')}</b><p>${why}</p><b class="gold">什么时候反过来做？</b><p>${change}</p></div>`}
+ <div class="row"><button class="muted" onclick="nextCase(0)">重来</button><button class="btn dim push" style="${g.cases.length===1?'display:none':''}" onclick="nextCase(1)">${scene+1===g.cases.length?'回到第一题':'下一题'} ›</button></div>`
+}
+function nextCase(step){scene=(scene+step)%current.cases.length;answer=null;drawCase()}
+function comparePool(){
+ const sections=lanes.map((name,l)=>{
+  const group=roster.filter(g=>g.l===l)
+  if(!group.length)return ''
+  const ranked=group.filter(g=>g.a&&g.b).sort((a,b)=>floor(b)-floor(a))
+  const first=ranked[0],reserve=ranked.slice(1).sort((a,b)=>a.a[1]-b.a[1])[0]
+  const advice=ranked.length<2?'本路不足两位有双榜数据的英雄，暂不排序。':
+   `按两组胜率中较低的一组比较，${first.n}在你的${name}英雄中领先。${reserve.a[1]<first.a[1]?`${reserve.n}的全分段禁用率更低，可作备选。`:''}`
+  return `<h3 class="gold">${name}　<a class="muted" href="${source(l)}" target="_blank" rel="noopener">原榜 ↗</a></h3>
+  <div class="panel"><table class="compare"><thead><tr><th>英雄</th><th>全分段</th><th>1350+</th><th>禁用率</th></tr></thead><tbody>
+  ${group.map(g=>`<tr onclick="showCoach('${g.key}')"><td><button>${g.n}</button></td><td>${pct(g.a?.[0])}</td><td>${pct(g.b?.[0])}</td><td>${pct(g.a?.[1])}</td></tr>`).join('')}</tbody></table></div>
+  <p>${advice}</p>`
+ }).join('')
+ modal('英雄池数据对比',`<p><small>${snap.date}　前两列为胜率，禁用率取全分段。横线表示本路暂无数据。</small></p>${sections}`)
+}
+function goalForm(){
+ const g=guideFor(document.querySelector('#hero').value)
+ document.querySelector('#goalForm').innerHTML=g?`<div class="goal"><b class="gold">本局目标</b><p>${g.goal}</p>
+ <div class="checks">${['没做到','做到了','没遇到'].map((s,i)=>`<label><input type="radio" name="done" required value="${i}">${s}</label>`).join('')}</div></div>`:''
+}
+function record(k=current?.key){
+ const order=[...roster,...all.filter(h=>!active(h))]
+ modal('赛后记一局',`<form id="rec"><select id="hero" aria-label="英雄与分路" onchange="goalForm()">${order.map(h=>`<option value="${h.key}" ${k===h.key?'selected':''}>${lanes[h.l]} · ${h.n}</option>`).join('')}</select>
+ <div id="goalForm"></div>
+ <label>最想改的一件事<select id="reason">${reasons.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></label>
+ <div class="row" style="margin-top:16px"><button class="btn" type="submit" value="win">胜利，保存</button><button class="btn dim" type="submit" value="loss">失败，保存</button></div></form>`)
+ goalForm()
+ document.querySelector('#rec').onsubmit=e=>{
+  e.preventDefault()
+  const h=lookup(document.querySelector('#hero').value)
+  const done=document.querySelector('input[name="done"]:checked')?.value
+  state.logs.unshift({k:h.key,name:h.n,l:h.l,win:e.submitter.value==='win',done:done==null?null:+done,reason:+document.querySelector('#reason').value,day:new Date().toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})})
+  if(guideFor(h.key)){current=guideFor(h.key);state.current=h.key;scene=0;answer=null}
+  save();dialog.close();showPlan()
+ }
+}
+function myReview(){
+ const played=roster.filter(g=>recent(g.key).length)
+ const last=state.logs[0]
+ const g=guideFor(last?.k)||current
+ if(!last&&!g)return ''
+ if(last&&!guideFor(last.k)){
+  const hero=lookup(last.k)
+  return `<section class="panel note review"><h3>${hero?.n||'其他英雄'} · 下局重点</h3><p>${tasks[last.reason]||''} ${tips[hero?.n]||focus[last.l]}</p></section>`
+ }
+ return `<section class="panel note review"><div class="row">${avatar(g)}<div><h3>${g.n} · 下局重点</h3><small>${summary(g)}</small></div>
+ <button class="btn dim push" onclick="showCoach('${g.key}')">练判断</button></div>
+ <p>${coaching(g)}</p><div class="gold">${g.goal}</div>
+ ${played.length?`<div class="reviewList">${played.map(x=>`<button onclick="showCoach('${x.key}')">${x.n}　${summary(x)} ›</button>`).join('')}</div>`:''}</section>`
+}
+function about(){
+ modal('榜单来源与更新',`<p>当前快照为 ${snap.date}，取自 <a href="https://m.91m.top/ranking" target="_blank" rel="noopener">苏苏的荣耀助手 ↗</a> 的「全部大区（版本）」分路榜。全分段和巅峰赛 1350+ 分开看，均非王者低星专属统计。英雄可能跨路收录，数字不一定只统计该分路。</p>
+ <p>双榜强势按两组胜率中较低的一组排序，低禁用要求两组禁用率均低于 10%。首练优先从兼顾这两个条件的练习名单中选择。筛选标准和练习建议由本工具提供，胜率不能预测个人战绩。</p>
+ ${location.protocol==='file:'?'<h3>更新本地数据</h3><p>在 Mac 上双击与本页同目录的「更新榜单.command」，会用 Chrome 读取五路公开榜单，全部成功后替换本地快照。更新后如已打开本页，请刷新。':'<h3>网页版数据</h3><p>网页显示发布时的榜单快照。点下方分路查看原站最新数据。英雄池和复盘保存在当前浏览器里，和本地文件版分开。'}英雄图片来自 <a href="https://pvp.qq.com/web201605/herolist.shtml" target="_blank" rel="noopener">王者荣耀官网 ↗</a>，需要联网显示。</p>
+ <div class="row">${lanes.map((l,i)=>`<a class="btn dim" href="${source(i)}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>`)
+}
+showCoach()
+</script>
+</html>
