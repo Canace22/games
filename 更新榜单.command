@@ -44,6 +44,19 @@ def read_table(profile, lane, segment):
         raise ValueError('表格不完整')
     return stamp[1],rows
 
+def roll_history(previous, stamp):
+    # 保留最近八期。当天重复刷新时只替换当前榜单。
+    history = dict(previous.get('history', {}))
+    old_date = previous['date']
+    if old_date < stamp:
+        history[old_date] = {
+            f'{i}-{uid}': [normal,peak]
+            for i, lane in enumerate(previous['lanes'])
+            for uid, _, normal, peak in lane
+        }
+    dates = sorted(d for d in history if d < stamp)
+    return {d:history[d] for d in dates[-7:]}
+
 def refresh():
     old = page.read_text()
     before, rest = old.split(tag)
@@ -76,7 +89,7 @@ def refresh():
             result.append(list(merged.values()))
     if len(dates)!=1 or stamp<previous['date'] or stamp>datetime.date.today().isoformat():
         raise ValueError('数据日期不一致、过早或超前')
-    payload = json.dumps(dict(date=stamp,lanes=result),ensure_ascii=False,separators=(',',':'))
+    payload = json.dumps(dict(date=stamp,lanes=result,history=roll_history(previous,stamp)),ensure_ascii=False,separators=(',',':'))
     if page.read_text()!=old:
         raise ValueError('页面已发生变化，请重试')
     with tempfile.NamedTemporaryFile('w',dir=home,delete=False) as temp:
